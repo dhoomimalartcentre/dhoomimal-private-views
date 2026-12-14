@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dhoomimal Art Centre — Private Views</title>
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --muted:#8a8780; --line:#e6e3dd; --paper:#ffffff; --soft:#f7f5f1; --accent:#141414; --ok:#2f6b3a; --bad:#a23b2a;
+  --serif:"EB Garamond", Georgia, "Times New Roman", serif;
+  --sans:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink)}
+body{font-family:var(--serif);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+img{display:block;max-width:100%}
+.hidden{display:none!important}
+.sans{font-family:var(--sans)}
+.muted{color:var(--muted)}
+.caps{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+/* Header */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 40px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand img{height:44px;width:auto}
+.brand .name{font-size:21px;white-space:nowrap}
+.brand .sub{font-size:15px;color:var(--muted);white-space:nowrap}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-family:var(--sans);font-size:13px;letter-spacing:.04em;transition:opacity .15s}
+.btn:hover{opacity:.85}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink);opacity:1}
+.link{font-family:var(--sans);font-size:13px;color:var(--muted);text-decoration:none}
+.link:hover{color:var(--ink)}
+.field{height:48px;border:1px solid var(--line);padding:0 16px;background:#fff;width:100%;outline:none;font-size:17px}
+.field:focus{border-color:var(--ink)}
+.wrap{padding:0 40px}
+
+/* Login */
+.login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:var(--soft)}
+.login-card{width:100%;max-width:380px;background:#fff;border:1px solid var(--line);padding:44px 36px;text-align:center}
+.login-card img{height:84px;margin:0 auto 18px}
+.login-card h1{font-weight:400;font-size:26px;margin-bottom:4px}
+.login-card form{margin-top:28px;display:grid;gap:12px;text-align:left}
+.login-foot{margin-top:24px;font-size:14px;color:var(--muted)}
+.err{color:var(--bad);font-family:var(--sans);font-size:13px;min-height:18px}
+
+/* Tabs */
+.tabs{display:flex;gap:32px;border-bottom:1px solid var(--line);padding:0 40px}
+.tab{padding:18px 0 16px;font-size:18px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--ink);border-color:var(--ink)}
+
+/* Toolbar */
+.tools{display:grid;grid-template-columns:minmax(220px,420px) 1fr;gap:16px;align-items:center;padding:22px 40px 0}
+.count{justify-self:end;font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+.count b{color:var(--ink);font-weight:500}
+.count button{color:var(--muted)} .count button:hover{color:var(--ink)}
+.create{display:grid;grid-template-columns:1fr 200px auto;gap:12px;padding:16px 40px 22px;border-bottom:1px solid var(--line)}
+.create .field{font-size:16px}
+.result{margin:0 40px;padding:16px 20px;border:1px solid var(--ok);background:#f3f8f3;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.result input{flex:1;min-width:220px;height:40px;border:1px solid var(--line);padding:0 12px;font-family:var(--sans);font-size:13px;background:#fff}
+
+/* Admin grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px;padding:28px 40px 60px}
+.card{text-align:left;border:1px solid var(--line);background:#fff;position:relative;transition:border-color .15s}
+.card:hover{border-color:#bdb8ae}
+.card.sel{border:2px solid var(--ink);margin:-1px}
+.card .ph{aspect-ratio:1/1;background:var(--soft);overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .meta{padding:12px 14px 14px}
+.card .a{font-size:17px}
+.card .t{color:var(--muted);font-style:italic}
+.card .c{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.04em}
+.tick{position:absolute;top:12px;left:12px;width:26px;height:26px;border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center}
+.card.sel .tick{background:var(--ink);border-color:var(--ink)}
+.tick svg{opacity:0} .card.sel .tick svg{opacity:1}
+
+/* Links table */
+.links{padding:24px 40px 60px}
+.lrow{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.lrow .n{font-size:18px}
+.lrow .s{font-family:var(--sans);font-size:12px;color:var(--muted)}
+.pill{display:inline-block;font-family:var(--sans);font-size:11px;letter-spacing:.06em;padding:3px 8px;border:1px solid currentColor;text-transform:uppercase}
+.pill.on{color:var(--ok)} .pill.off{color:var(--muted)} .pill.exp{color:var(--bad)}
+.lactions{display:flex;gap:8px}
+.lactions .btn{height:36px;padding:0 14px;font-size:12px}
+.empty{padding:80px 40px;text-align:center;color:var(--muted)}
+
+/* Loading */
+.spin{width:22px;height:22px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:sp 0.8s linear infinite;margin:80px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* Buyer view */
+.v-head{text-align:center;padding:56px 24px 40px;border-bottom:1px solid var(--line)}
+.v-head img{height:96px;margin:0 auto 22px}
+.v-head h1{font-weight:400;font-size:34px;line-height:1.2;margin-bottom:10px}
+.v-head p{color:var(--muted)}
+.v-list{max-width:1100px;margin:0 auto;padding:24px 24px 40px}
+.work{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;padding:56px 0;border-bottom:1px solid var(--line)}
+.work:last-child{border-bottom:0}
+.work .img{background:var(--soft);display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.work .img img{max-height:72vh;width:auto;object-fit:contain}
+.work .artist{margin-bottom:10px}
+.work h2{font-weight:400;font-style:italic;font-size:30px;line-height:1.2;margin-bottom:6px}
+.work .yr{color:var(--muted);margin-bottom:22px}
+.work dl{display:grid;grid-template-columns:90px 1fr;gap:6px 16px;font-size:16px;margin-bottom:26px}
+.work dt{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.work .price{font-size:20px;margin-bottom:22px}
+.enq{display:flex;gap:10px;flex-wrap:wrap}
+.v-foot{text-align:center;padding:48px 24px 64px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.v-foot .btns{display:flex;gap:10px;justify-content:center;margin:18px 0 26px;flex-wrap:wrap}
+.notice{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px}
+.notice img{height:90px;margin-bottom:16px}
+.notice h1{font-weight:400;font-size:28px}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(255,255,255,.97);display:flex;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:24px}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-family:var(--sans);font-size:13px;padding:12px 20px;z-index:60}
+
+@media (max-width:760px){
+  .bar{padding:14px 16px}
+  .brand img{height:36px}
+  .brand .sub{display:none}
+  .brand .name{font-size:18px}
+  .tabs,.wrap,.links{padding-left:16px;padding-right:16px}
+  .tools{grid-template-columns:1fr;padding:16px 16px 0}
+  .count{justify-self:start;justify-content:flex-start}
+  .create{grid-template-columns:1fr 1fr;padding:12px 16px 16px}
+  .create .btn{grid-column:1/-1}
+  .result{margin:16px 16px 0}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px;padding:16px 16px 48px}
+  .card .meta{padding:10px}
+  .card .a{font-size:15px}
+  .lrow{grid-template-columns:1fr;gap:6px}
+  .work{grid-template-columns:1fr;gap:24px;padding:36px 0}
+  .work h2{font-size:26px}
+  .v-head h1{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<div id="app"><div class="spin"></div></div>
+
+<script>
+/* ============================================================
+   SETTINGS — edit these three lines
+   ============================================================ */
+var CONFIG = {
+  // Paste your Apps Script "Web app" URL here (ends with /exec)
+  API_URL: "PASTE_YOUR_APPS_SCRIPT_URL_HERE",
+  // Gallery WhatsApp number with country code, digits only (e.g. 919810000000). Leave "" to hide the WhatsApp button.
+  WHATSAPP: "",
+  EMAIL: "info@dhoomimalartcentre.com",
+  GALLERY: "Dhoomimal Art Centre",
+  ADDRESS: "A-8, Connaught Place, New Delhi 110001",
+  WEBSITE: "https://dhoomimalartcentre.com"
+};
+/* ============================================================ */
+
+var app = document.getElementById('app');
+var state = { artworks: [], links: [], selected: {}, q: '', tab: 'artworks', lastLink: '' };
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function logo(cls){ return '<img src="/logo.png" alt="'+esc(CONFIG.GALLERY)+'" class="'+(cls||'')+'" onerror="this.remove()">'; }
+function toast(msg){ var t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(function(){t.remove()},2200); }
+function niceDate(d){ if(!/^\d{4}-\d{2}-\d{2}$/.test(d||'')) return d||''; var p=d.split('-'); var m=['January','February','March','April','May','June','July','August','September','October','November','December']; return (+p[2])+' '+m[+p[1]-1]+' '+p[0]; }
+function apiReady(){ return /^https:\/\/script\.google\.com\/.+\/exec$/.test(CONFIG.API_URL); }
+function viewUrl(token){ return location.origin + '/v/' + token; }
+
+/* ---------- API ---------- */
+function api(action, data){
+  var body = Object.assign({ action: action, password: sessionStorageGet('dac_pw') }, data || {});
+  // text/plain body avoids a CORS preflight, which Apps Script can't answer
+  return fetchJson(CONFIG.API_URL, { method: 'POST', body: JSON.stringify(body) });
+}
+function fetchJson(url, opts){
+  var ctrl = new AbortController();
+  var timer = setTimeout(function(){ ctrl.abort(); }, 30000);
+  return fetch(url, Object.assign({ redirect: 'follow', signal: ctrl.signal }, opts || {}))
+    .then(function(r){ if(!r.ok) throw new Error('Server error ' + r.status); return r.json(); })
+    .catch(function(e){ throw new Error(e.name === 'AbortError' ? 'The server took too long to answer. Please try again.' : (e.message.indexOf('Failed to fetch') > -1 ? 'Could not reach the Google Sheet. Check the Apps Script URL and that it is deployed for "Anyone".' : e.message)); })
+    .finally(function(){ clearTimeout(timer); });
+}
+function sessionStorageGet(k){ try { return sessionStorage.getItem(k) || ''; } catch(e){ return state['_'+k] || ''; } }
+function sessionStorageSet(k,v){ try { v ? sessionStorage.setItem(k,v) : sessionStorage.removeItem(k); } catch(e){} state['_'+k]=v; }
+
+/* ---------- Router ---------- */
+function route(){
+  var m = location.pathname.match(/^\/v\/([\w-]+)/);
+  var token = m ? m[1] : new URLSearchParams(location.search).get('v');
+  if (!apiReady()) return renderSetup();
+  if (token) return renderView(token);
+  if (sessionStorageGet('dac_pw')) return loadAdmin();
+  renderLogin();
+}
+
+function renderSetup(){
+  app.innerHTML = '<div class="notice">'+logo()+'<h1>Almost ready</h1><p class="muted">Open <b>index.html</b> and paste your Apps Script web app URL into <b>API_URL</b>.</p></div>';
+}
+
+/* ---------- Login ---------- */
+function renderLogin(msg){
+  app.innerHTML =
+    '<div class="login"><div class="login-card">' + logo() +
+    '<h1>'+esc(CONFIG.GALLERY)+'</h1><div class="caps muted">Private Views · Admin</div>' +
+    '<form id="lf"><input class="field" id="pw" type="password" placeholder="Password" autocomplete="current-password" required>' +
+    '<div class="err" id="lerr">'+esc(msg||'')+'</div><button class="btn" id="lbtn">Sign in</button></form></div>' +
+    '<div class="login-foot">'+esc(CONFIG.GALLERY)+' · Est. 1936 · New Delhi</div></div>';
+  document.getElementById('pw').focus();
+  document.getElementById('lf').onsubmit = function(e){
+    e.preventDefault();
+    var b = document.getElementById('lbtn'); b.disabled = true; b.textContent = 'Signing in…';
+    sessionStorageSet('dac_pw', document.getElementById('pw').value);
+    api('login').then(function(r){
+      if (r.ok) return loadAdmin();
+      sessionStorageSet('dac_pw',''); renderLogin(r.error || 'Wrong password');
+    }).catch(function(err){ sessionStorageSet('dac_pw',''); renderLogin(err.message); });
+  };
+}
+function signOut(){ sessionStorageSet('dac_pw',''); state.selected = {}; renderLogin(); }
+
+/* ---------- Admin ---------- */
+function loadAdmin(){
+  app.innerHTML = adminShell() + '<div class="spin"></div>';
+  bindShell();
+  Promise.all([api('artworks'), api('links')]).then(function(res){
+    if (!res[0].ok) { if (/password/i.test(res[0].error)) return signOut(); throw new Error(res[0].error); }
+    state.artworks = res[0].artworks || [];
+    state.links = (res[1] && res[1].links) || [];
+    renderAdmin();
+  }).catch(function(err){
+    app.innerHTML = adminShell() + '<div class="empty">'+esc(err.message)+'<br><br><button class="btn ghost" onclick="loadAdmin()">Try again</button></div>';
+    bindShell();
+  });
+}
+
+function adminShell(){
+  return '<header class="bar"><div class="brand">'+logo()+'<span class="name">'+esc(CONFIG.GALLERY)+'</span><span class="sub">Private Views</span></div>' +
+    '<div style="display:flex;gap:20px;align-items:center"><a class="link" href="'+esc(CONFIG.WEBSITE)+'" target="_blank" rel="noopener">Visit website ↗</a><button class="link" id="so">Sign out</button></div></header>' +
+    '<nav class="tabs"><button class="tab '+(state.tab==='artworks'?'on':'')+'" data-tab="artworks">Artworks</button><button class="tab '+(state.tab==='links'?'on':'')+'" data-tab="links">Private Links</button></nav>';
+}
+function bindShell(){
+  document.getElementById('so').onclick = signOut;
+  [].forEach.call(document.querySelectorAll('.tab'), function(t){ t.onclick = function(){ state.tab = t.dataset.tab; renderAdmin(); }; });
+}
+
+function renderAdmin(){
+  var html = adminShell();
+  html += state.tab === 'links' ? linksHtml() : artworksHtml();
+  app.innerHTML = html;
+  bindShell();
+  state.tab === 'links' ? bindLinks() : bindArtworks();
+}
+
+function filtered(){
+  var q = state.q.trim().toLowerCase();
+  if (!q) return state.artworks;
+  return state.artworks.filter(function(a){ return [a.code,a.artist,a.title,a.medium,a.year].join(' ').toLowerCase().indexOf(q) > -1; });
+}
+function selCount(){ return Object.keys(state.selected).length; }
+function inTwoWeeks(){ var d=new Date(Date.now()+14*864e5); return d.toISOString().slice(0,10); }
+
+function artworksHtml(){
+  var list = filtered();
+  var n = selCount();
+  var h = '<div class="tools"><input class="field" id="q" placeholder="Search by code, artist, title, medium…" value="'+esc(state.q)+'">' +
+    '<div class="count"><span>'+state.artworks.length+' works</span><span><b id="nsel">'+n+'</b> selected</span><button id="clr">Clear</button><button id="all">Select all</button><button id="rf">Refresh from sheet</button></div></div>' +
+    '<div class="create"><input class="field" id="lname" placeholder="Who is this for? e.g. Mr. Kapoor — Modernist selection"><input class="field" id="lexp" type="date" value="'+inTwoWeeks()+'" title="Link expires after this date">' +
+    '<button class="btn" id="mk" '+(n?'':'disabled')+'>Create private link</button></div>';
+  if (state.lastLink) h += '<div class="result"><span class="caps" style="color:var(--ok)">Link ready</span><input id="out" readonly value="'+esc(state.lastLink)+'"><button class="btn" id="cp">Copy</button>' + '<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('A private selection from '+CONFIG.GALLERY+': '+state.lastLink)+'">Share on WhatsApp</a><a class="btn ghost" target="_blank" rel="noopener" href="'+esc(state.lastLink)+'">Open</a></div>';
+  if (!list.length) return h + '<div class="empty">'+(state.artworks.length?'No works match your search.':'No artworks found in the “Artworks” tab.')+'</div>';
+  h += '<div class="grid">' + list.map(function(a){
+    var on = state.selected[a.code];
+    return '<button class="card'+(on?' sel':'')+'" data-code="'+esc(a.code)+'"><span class="tick"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7.5l3 3 7-7" stroke="#fff" stroke-width="2" fill="none"/></svg></span>' +
+      '<div class="ph">'+(a.image?'<img loading="lazy" src="'+esc(a.image)+'" alt="">':'')+'</div>' +
+      '<div class="meta"><div class="a">'+esc(a.artist)+'</div><div class="t">'+esc(a.title||'Untitled')+'</div><div class="c">'+esc(a.code)+'</div></div></button>';
+  }).join('') + '</div>';
+  return h;
+}
+
+function bindArtworks(){
+  var q = document.getElementById('q');
+  q.oninput = function(){ state.q = q.value; var pos = q.selectionStart; renderAdmin(); var nq=document.getElementById('q'); nq.focus(); nq.setSelectionRange(pos,pos); };
+  document.getElementById('clr').onclick = function(){ state.selected = {}; renderAdmin(); };
+  document.getElementById('all').onclick = function(){ filtered().forEach(function(a){ state.selected[a.code]=1; }); renderAdmin(); };
+  document.getElementById('rf').onclick = function(){ state.lastLink=''; loadAdmin(); };
+  [].forEach.call(document.querySelectorAll('.card'), function(c){
+    c.onclick = function(){
+      var code = c.dataset.code;
+      if (state.selected[code]) delete state.selected[code]; else state.selected[code] = 1;
+      c.classList.toggle('sel');
+      document.getElementById('nsel').textContent = selCount();
+      document.getElementById('mk').disabled = !selCount();
+    };
+  });
+  var cp = document.getElementById('cp');
+  if (cp) cp.onclick = function(){ copy(state.lastLink); };
+  document.getElementById('mk').onclick = createLink;
+}
+
+function createLink(){
+  var btn = document.getElementById('mk');
+  var name = document.getElementById('lname').value.trim();
+  var expiry = document.getElementById('lexp').value;
+  var codes = state.artworks.map(function(a){return a.code;}).filter(function(c){ return state.selected[c]; });
+  if (!codes.length) return;
+  btn.disabled = true; btn.textContent = 'Creating…';
+  api('createLink', { name: name, codes: codes, expiry: expiry }).then(function(r){
+    if (!r.ok) throw new Error(r.error || 'Could not create the link');
+    state.lastLink = viewUrl(r.token);
+    state.selected = {};
+    state.links.unshift({ token: r.token, name: name || 'Private view', codes: codes, expiry: expiry, created: new Date().toISOString().slice(0,10), active: true, expired: false });
+    renderAdmin();
+    copy(state.lastLink, 'Link created and copied');
+  }).catch(function(err){
+    btn.disabled = false; btn.textContent = 'Create private link';
+    alertBox(err.message);
+  });
+}
+
+function alertBox(msg){
+  var old = document.getElementById('aerr'); if (old) old.remove();
+  var d = document.createElement('div'); d.id='aerr'; d.className='result'; d.style.borderColor='var(--bad)'; d.style.background='#fbf1ef';
+  d.innerHTML = '<span class="caps" style="color:var(--bad)">Not created</span><span class="sans" style="font-size:13px">'+esc(msg)+'</span>';
+  document.querySelector('.create').after(d);
+}
+
+function copy(text, msg){
+  var done = function(){ toast(msg || 'Copied'); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  function fallback(){ var t=document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select(); try{document.execCommand('copy');}catch(e){} t.remove(); done(); }
+}
+
+/* ---------- Links tab ---------- */
+function linksHtml(){
+  if (!state.links.length) return '<div class="empty">No private links yet. Select artworks and create one.</div>';
+  return '<div class="links">' + state.links.map(function(l){
+    var status = !l.active ? '<span class="pill off">Turned off</span>' : l.expired ? '<span class="pill exp">Expired</span>' : '<span class="pill on">Live</span>';
+    return '<div class="lrow"><div><div class="n">'+esc(l.name||'Private view')+'</div><div class="s">'+l.codes.length+' work'+(l.codes.length===1?'':'s')+' · '+esc(l.codes.join(', '))+'</div></div>' +
+      '<div class="s">Created '+esc(niceDate(l.created))+'<br>'+(l.expiry?'Expires '+esc(niceDate(l.expiry)):'No expiry')+'</div><div>'+status+'</div>' +
+      '<div class="lactions"><button class="btn ghost" data-copy="'+esc(l.token)+'">Copy</button><a class="btn ghost" target="_blank" rel="noopener" href="'+esc(viewUrl(l.token))+'">Open</a>' +
+      '<button class="btn ghost" data-toggle="'+esc(l.token)+'" data-on="'+(l.active?1:0)+'">'+(l.active?'Turn off':'Turn on')+'</button></div></div>';
+  }).join('') + '</div>';
+}
+function bindLinks(){
+  [].forEach.call(document.querySelectorAll('[data-copy]'), function(b){ b.onclick = function(){ copy(viewUrl(b.dataset.copy)); }; });
+  [].forEach.call(document.querySelectorAll('[data-toggle]'), function(b){
+    b.onclick = function(){
+      var on = b.dataset.on !== '1'; b.disabled = true; b.textContent = '…';
+      api('setActive', { token: b.dataset.toggle, active: on }).then(function(r){
+        if (!r.ok) throw new Error(r.error);
+        state.links.forEach(function(l){ if (l.token === b.dataset.toggle) l.active = on; });
+        renderAdmin(); toast(on ? 'Link turned on' : 'Link turned off');
+      }).catch(function(e){ toast(e.message); renderAdmin(); });
+    };
+  });
+}
+
+/* ---------- Buyer view ---------- */
+function renderView(token){
+  fetchJson(CONFIG.API_URL + '?token=' + encodeURIComponent(token)).then(function(r){
+    if (!r.ok) return viewNotice(r.error === 'expired' ? 'This private view has expired' : 'This private view is not available', 'Please contact the gallery for an updated selection.');
+    document.title = (r.name ? r.name + ' — ' : '') + CONFIG.GALLERY;
+    var h = '<header class="v-head">'+logo()+'<div class="caps muted" style="margin-bottom:14px">Private View</div><h1>'+esc(r.name||'A private selection')+'</h1>' +
+      '<p>'+r.artworks.length+' work'+(r.artworks.length===1?'':'s')+' selected for you'+(r.expiry?' · Available until '+esc(niceDate(r.expiry)):'')+'</p></header><main class="v-list">';
+    h += r.artworks.map(function(a){
+      var rows = [['Medium',a.medium],['Size',a.size?a.size+' in':''],['Year',a.year],['Ref.',a.code]].filter(function(x){return x[1];});
+      return '<article class="work"><div class="img" data-full="'+esc(a.image)+'">'+(a.image?'<img loading="lazy" src="'+esc(a.image)+'" alt="'+esc(a.artist+', '+(a.title||'Untitled'))+'">':'')+'</div>' +
+        '<div><div class="caps artist">'+esc(a.artist)+'</div><h2>'+esc(a.title||'Untitled')+'</h2>' +
+        '<dl>'+rows.map(function(x){return '<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>';}).join('')+'</dl>' +
+        '<div class="price">'+(a.price?esc(a.price):'<span class="muted">Price on request</span>')+'</div>' +
+        '<div class="enq">'+enquiryButtons(a)+'</div></div></article>';
+    }).join('');
+    h += '</main><footer class="v-foot"><div style="font-size:20px;color:var(--ink)">'+esc(CONFIG.GALLERY)+'</div><div>'+esc(CONFIG.ADDRESS)+'</div>' +
+      '<div class="btns">'+enquiryButtons(null)+'</div><div class="caps">Est. 1936 · New Delhi</div></footer>';
+    app.innerHTML = h;
+    [].forEach.call(document.querySelectorAll('.work .img'), function(el){ el.onclick = function(){ if (el.dataset.full) lightbox(el.dataset.full.replace(/sz=w\d+/, 'sz=w2400')); }; });
+  }).catch(function(err){ viewNotice('Something went wrong', err.message); });
+}
+function enquiryButtons(a){
+  var msg = a ? 'Hello, I would like to know more about ' + a.artist + ', "' + (a.title || 'Untitled') + '" (' + a.code + ').' : 'Hello, I have a question about my private view from ' + CONFIG.GALLERY + '.';
+  var subj = a ? 'Enquiry: ' + a.artist + ' — ' + (a.title || 'Untitled') + ' (' + a.code + ')' : 'Private view enquiry';
+  var b = '';
+  if (CONFIG.WHATSAPP) b += '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+esc(CONFIG.WHATSAPP)+'?text='+encodeURIComponent(msg)+'">Enquire on WhatsApp</a>';
+  if (CONFIG.EMAIL) b += '<a class="btn '+(CONFIG.WHATSAPP?'ghost':'')+'" href="mailto:'+esc(CONFIG.EMAIL)+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(msg)+'">Enquire by email</a>';
+  return b;
+}
+function viewNotice(title, text){ app.innerHTML = '<div class="notice">'+logo()+'<h1>'+esc(title)+'</h1><p class="muted">'+esc(text)+'</p><p class="muted" style="margin-top:12px">'+esc(CONFIG.EMAIL)+'</p></div>'; }
+function lightbox(src){ var d=document.createElement('div'); d.className='lb'; d.innerHTML='<img src="'+esc(src)+'" alt="">'; d.onclick=function(){d.remove()}; document.body.appendChild(d); }
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { var l=document.querySelector('.lb'); if (l) l.remove(); } });
+
+route();
+</script>
+</body>
+</html>
