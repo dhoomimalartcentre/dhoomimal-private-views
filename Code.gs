@@ -10,22 +10,35 @@ const ADMIN_PASSWORD = 'dhoomimal2026';
 
 const ARTWORKS_TAB = 'Artworks';
 const LINKS_TAB = 'Private Links';
-const LINK_HEADERS = ['Token', 'Name', 'Artwork Codes', 'Expiry Date', 'Created Date', 'Active'];
+const LINK_HEADERS = ['Token', 'Name', 'Artwork Codes', 'Expiry Date', 'Created Date', 'Active', 'Views', 'Last Opened'];
+const VIEWS_TAB = 'Link Views';
+const VIEW_HEADERS = ['Time', 'Token', 'Name', 'Event', 'Artwork', 'Value', 'Visitor', 'Device', 'Browser', 'OS', 'Screen', 'Language', 'Came From'];
+const TRACK_EVENTS = ['zoom', 'enquire_email', 'enquire_whatsapp', 'time'];
 const TZ = 'Asia/Kolkata';
 
 /* ---------- Entry points ---------- */
 
 // Public: buyer opens a private link →  ?token=XXXX
 function doGet(e) {
-  const token = String((e && e.parameter && e.parameter.token) || '').trim();
+  const p = (e && e.parameter) || {};
+  const token = String(p.token || '').trim();
   if (!token) return json({ ok: true, service: 'Dhoomimal private views' });
-  return json(viewLink(token));
+  const res = viewLink(token);
+  // nt=1 means the gallery's own admin device: don't count it
+  if (p.nt !== '1') { try { logEvent(token, res.ok ? 'open' : 'open_' + res.error, p); } catch (err) {} }
+  return json(res);
 }
 
 // Admin actions (password checked on every call)
 function doPost(e) {
   let body = {};
   try { body = JSON.parse(e.postData.contents || '{}'); } catch (err) { return json({ ok: false, error: 'Bad request' }); }
+
+  // Public: buyer activity (zoom, enquiry clicks, time on page). No password needed.
+  if (body.action === 'track') {
+    if (TRACK_EVENTS.indexOf(body.ev) > -1) { try { logEvent(String(body.token || ''), body.ev, body); } catch (err) {} }
+    return json({ ok: true });
+  }
   const email = String(body.email || '').trim().toLowerCase();
   const allowed = ADMIN_EMAILS.map(x => x.trim().toLowerCase()).indexOf(email) > -1;
   if (!allowed || String(body.password || '') !== ADMIN_PASSWORD) return json({ ok: false, error: 'Wrong email or password' });
@@ -37,6 +50,8 @@ function doPost(e) {
       case 'links':      return json({ ok: true, links: readLinks() });
       case 'createLink': return json(createLink(body));
       case 'setActive':  return json(setActive(body.token, body.active));
+      case 'stats':      return json({ ok: true, events: readEvents(String(body.token || '')) });
+      case 'deleteLink': return json(deleteLink(String(body.token || '')));
       default:           return json({ ok: false, error: 'Unknown action' });
     }
   } catch (err) {
@@ -82,6 +97,8 @@ function linksSheet() {
   let sh = ss.getSheetByName(LINKS_TAB);
   if (!sh) sh = ss.insertSheet(LINKS_TAB);
   if (sh.getLastRow() === 0) sh.appendRow(LINK_HEADERS);
+  // Older sheets: add the Views / Last Opened headers if missing
+  if (!sh.getRange(1, 7).getValue()) sh.getRange(1, 7, 1, 2).setValues([['Views', 'Last Opened']]);
   return sh;
 }
 
@@ -98,7 +115,9 @@ function readLinks() {
       expiry: fmtDate(r[3]),
       created: fmtDate(r[4]),
       active: isActive(r[5]),
-      expired: isExpired(r[3])
+      expired: isExpired(r[3]),
+      views: Number(r[6]) || 0,
+      lastOpened: fmtDateTime(r[7])
     }))
     .reverse(); // newest first
 }
@@ -115,7 +134,7 @@ function createLink(body) {
     const sh = linksSheet();
     const token = makeToken();
     // Write dates as plain text so Sheets doesn't reformat them
-    sh.appendRow([token, name, codes.join(', '), expiry ? "'" + expiry : '', "'" + today(), true]);
+    sh.appendRow([token, name, codes.join(', '), expiry ? "'" + expiry : '', "'" + today(), true, 0, '']);
     return { ok: true, token: token };
   } finally {
     lock.releaseLock();
@@ -134,6 +153,23 @@ function setActive(token, active) {
   return { ok: false, error: 'Link not found' };
 }
 
+// Removes the link row from "Private Links". Its history stays in "Link Views".
+function deleteLink(token) {
+  if (!token) return { ok: false, error: 'Link not found' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sh = linksSheet();
+    const values = sh.getRange(1, 1, sh.getLastRow(), 1).getValues();
+    for (let i = values.length - 1; i >= 1; i--) {
+      if (String(values[i][0]) === token) { sh.deleteRow(i + 1); return { ok: true }; }
+    }
+    return { ok: false, error: 'Link not found' };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function viewLink(token) {
   const link = readLinks().find(l => l.token === token);
   if (!link || !link.active) return { ok: false, error: 'not_found' };
@@ -142,6 +178,60 @@ function viewLink(token) {
   readArtworks().forEach(a => { byCode[a.code.toUpperCase()] = a; });
   const artworks = link.codes.map(c => byCode[c.toUpperCase()]).filter(Boolean);
   return { ok: true, name: link.name, expiry: link.expiry, artworks: artworks };
+}
+
+/* ---------- Analytics ---------- */
+
+function viewsSheet() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(VIEWS_TAB);
+  if (!sh) { sh = ss.insertSheet(VIEWS_TAB); sh.appendRow(VIEW_HEADERS); sh.setFrozenRows(1); }
+  return sh;
+}
+
+function logEvent(token, ev, p) {
+  if (!token) return;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sh = linksSheet();
+    const tokens = sh.getRange(1, 1, sh.getLastRow(), 2).getValues();
+    let row = -1, name = '';
+    for (let i = 1; i < tokens.length; i++) {
+      if (String(tokens[i][0]) === token) { row = i + 1; name = tokens[i][1]; break; }
+    }
+    if (row < 0) return; // unknown link: ignore
+    viewsSheet().appendRow([
+      new Date(), token, name, ev, clean(p.code), Number(p.val) || '', clean(p.vid),
+      clean(p.d), clean(p.b), clean(p.os), clean(p.sw), clean(p.lang), clean(p.ref)
+    ]);
+    if (ev === 'open') {
+      const c = sh.getRange(row, 7);
+      c.setValue((Number(c.getValue()) || 0) + 1);
+      sh.getRange(row, 8).setValue(new Date());
+    }
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function readEvents(token) {
+  const sh = SpreadsheetApp.getActive().getSheetByName(VIEWS_TAB);
+  if (!sh || sh.getLastRow() < 2) return [];
+  const values = sh.getRange(2, 1, sh.getLastRow() - 1, VIEW_HEADERS.length).getValues();
+  return values
+    .filter(r => String(r[1]) === token)
+    .map(r => ({ t: fmtDateTime(r[0]), ev: String(r[3]), code: String(r[4]), val: Number(r[5]) || 0,
+                 vid: String(r[6]), d: String(r[7]), b: String(r[8]), os: String(r[9]), ref: String(r[12]) }))
+    .reverse()
+    .slice(0, 500);
+}
+
+// Keep values short and stop them being read as formulas
+function clean(v) {
+  let s = String(v == null ? '' : v).slice(0, 80);
+  if (/^[=+\-@]/.test(s)) s = "'" + s;
+  return s;
 }
 
 /* ---------- Helpers ---------- */
@@ -166,6 +256,12 @@ function today() { return Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'); }
 function fmtDate(v) {
   if (!v) return '';
   if (Object.prototype.toString.call(v) === '[object Date]') return Utilities.formatDate(v, TZ, 'yyyy-MM-dd');
+  return String(v).trim();
+}
+
+function fmtDateTime(v) {
+  if (!v) return '';
+  if (Object.prototype.toString.call(v) === '[object Date]') return Utilities.formatDate(v, TZ, 'yyyy-MM-dd HH:mm');
   return String(v).trim();
 }
 
