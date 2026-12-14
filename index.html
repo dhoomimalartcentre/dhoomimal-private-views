@@ -8,142 +8,150 @@
 <link rel="icon" href="/Dhoomimal%20Art%20Centre.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
+/* Matches dhoomimalartcentre (dac-new.vercel.app) */
 :root{
-  --ink:#141414; --muted:#8a8780; --line:#e6e3dd; --paper:#ffffff; --soft:#f7f5f1; --accent:#141414; --ok:#2f6b3a; --bad:#a23b2a;
-  --serif:"EB Garamond", Georgia, "Times New Roman", serif;
-  --sans:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bg:#ffffff; --fg:#111111; --muted:#4a4a4a; --soft:#8a8a8a; --rule:#bdbdbd; --ph:#eeeeec; --ok:#2f6b3a; --bad:#a23b2a;
+  --sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --u:calc(100vw / 545);
+  --pad:max(16px, calc(8 * var(--u)));
+  --t-huge:max(52px, calc(48 * var(--u)));
+  --t-display:max(30px, calc(20.5 * var(--u)));
+  --t-title:max(17px, calc(10.2 * var(--u)));
+  --t-nav:max(15px, calc(7.6 * var(--u)));
+  --t-body:max(12px, calc(5.2 * var(--u)));
+  --t-meta:max(10px, calc(4.4 * var(--u)));
+  color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--paper);color:var(--ink)}
-body{font-family:var(--serif);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--sans);font-size:var(--t-body);line-height:1.35;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
 img{display:block;max-width:100%}
 .hidden{display:none!important}
-.sans{font-family:var(--sans)}
 .muted{color:var(--muted)}
-.caps{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.caps{font-size:var(--t-meta);color:var(--muted)}
+.display{font-weight:300;font-size:var(--t-display);line-height:1.04;letter-spacing:-.045em}
+.huge{font-weight:400;font-size:var(--t-huge);line-height:.95;letter-spacing:-.055em}
 
-/* Header */
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 40px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:14px;min-width:0}
-.brand img{height:44px;width:auto}
-.brand .name{font-size:21px;white-space:nowrap}
-.brand .sub{font-size:15px;color:var(--muted);white-space:nowrap}
-.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-family:var(--sans);font-size:13px;letter-spacing:.04em;transition:opacity .15s}
-.btn:hover{opacity:.85}
-.btn:disabled{opacity:.4;cursor:default}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--ink);opacity:1}
-.link{font-family:var(--sans);font-size:13px;color:var(--muted);text-decoration:none}
-.link:hover{color:var(--ink)}
-.field{height:48px;border:1px solid var(--line);padding:0 16px;background:#fff;width:100%;outline:none;font-size:17px}
-.field:focus{border-color:var(--ink)}
-.wrap{padding:0 40px}
+/* Header — logo top-left, plain text nav top-right */
+.bar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:var(--pad) var(--pad) 0;background:var(--bg)}
+.brand{display:block;text-decoration:none;color:inherit}
+.brand img{height:max(46px, calc(22 * var(--u)));width:auto}
+.nav{display:flex;gap:.6em;flex-wrap:wrap;justify-content:flex-end;font-size:var(--t-nav);padding-top:calc(var(--pad) * .9)}
+.nav a,.nav button{color:var(--fg);text-decoration:none;line-height:1.2}
+.nav a:hover,.nav button:hover{text-decoration:underline;text-underline-offset:3px}
+.nav .on{text-decoration:underline;text-underline-offset:3px}
+
+/* Buttons — small black blocks like "+ Read more" */
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 14px;background:var(--fg);color:#fff;font-size:max(11px, var(--t-meta));border:1px solid var(--fg);transition:opacity .15s;white-space:nowrap}
+.btn:hover{opacity:.82}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--rule)}
+.btn.ghost:hover{border-color:var(--fg);opacity:1}
+.link{font-size:var(--t-meta);color:var(--muted);text-decoration:none}
+.link:hover{color:var(--fg)}
+.field{height:44px;border:0;border-bottom:1px solid var(--rule);padding:0 2px;background:transparent;width:100%;outline:none;font-size:max(15px, var(--t-body));border-radius:0}
+.field:focus{border-bottom-color:var(--fg)}
+.field::placeholder{color:var(--soft)}
+
+/* Page intro (like "Artists" page) */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);padding:calc(var(--pad) * 3) var(--pad) calc(var(--pad) * 1.5);align-items:end}
+.intro .side{display:grid;gap:12px}
+.rule{border:0;border-top:1px solid var(--rule);margin:0 var(--pad)}
 
 /* Login */
-.login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:var(--soft)}
-.login-card{width:100%;max-width:380px;background:#fff;border:1px solid var(--line);padding:44px 36px;text-align:center}
-.login-card img{height:84px;margin:0 auto 18px}
-.login-card h1{font-weight:400;font-size:26px;margin-bottom:4px}
-.login-card form{margin-top:28px;display:grid;gap:12px;text-align:left}
-.login-foot{margin-top:24px;font-size:14px;color:var(--muted)}
-.err{color:var(--bad);font-family:var(--sans);font-size:13px;min-height:18px}
+.login{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto}
+.login-body{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);padding:0 var(--pad);align-items:center}
+.login-body form{display:grid;gap:14px;max-width:360px;width:100%;justify-self:end}
+.login-body .btn{margin-top:10px;min-height:44px}
+.login-foot{padding:var(--pad) 0;font-size:var(--t-meta);color:var(--muted);border-top:1px solid var(--rule);margin:0 var(--pad)}
+.err{color:var(--bad);font-size:12px;min-height:16px}
 
-/* Tabs */
-.tabs{display:flex;gap:32px;border-bottom:1px solid var(--line);padding:0 40px}
-.tab{padding:18px 0 16px;font-size:18px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
-.tab.on{color:var(--ink);border-color:var(--ink)}
+/* Admin toolbar */
+.tools{display:grid;grid-template-columns:minmax(220px,420px) 1fr;gap:var(--pad);align-items:end;padding:var(--pad) var(--pad) 0}
+.count{justify-self:end;font-size:var(--t-meta);color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.count b{color:var(--fg);font-weight:400}
+.count button{color:var(--muted)} .count button:hover{color:var(--fg);text-decoration:underline}
+.create{display:grid;grid-template-columns:1fr 180px auto;gap:var(--pad);align-items:end;padding:calc(var(--pad) * .8) var(--pad) var(--pad)}
+.create .btn{min-height:40px}
+.result{margin:var(--pad) var(--pad) 0;padding:14px 0;border-top:1px solid var(--fg);border-bottom:1px solid var(--rule);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.result input{flex:1;min-width:220px;height:34px;border:0;border-bottom:1px solid var(--rule);padding:0 2px;font-size:12px;background:transparent;outline:none}
+.result.bad{border-top-color:var(--bad)}
 
-/* Toolbar */
-.tools{display:grid;grid-template-columns:minmax(220px,420px) 1fr;gap:16px;align-items:center;padding:22px 40px 0}
-.count{justify-self:end;font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}
-.count b{color:var(--ink);font-weight:500}
-.count button{color:var(--muted)} .count button:hover{color:var(--ink)}
-.create{display:grid;grid-template-columns:1fr 200px auto;gap:12px;padding:16px 40px 22px;border-bottom:1px solid var(--line)}
-.create .field{font-size:16px}
-.result{margin:0 40px;padding:16px 20px;border:1px solid var(--ok);background:#f3f8f3;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
-.result input{flex:1;min-width:220px;height:40px;border:1px solid var(--line);padding:0 12px;font-family:var(--sans);font-size:13px;background:#fff}
+/* Artwork grid — like artist cards: square image, name + square black + */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:calc(var(--pad) * 1.5) var(--pad);padding:calc(var(--pad) * 1.5) var(--pad) calc(var(--pad) * 4)}
+.card{text-align:left;display:flex;flex-direction:column;justify-content:flex-start;width:100%;align-self:start}
+.card .ph{aspect-ratio:1/1;background:var(--ph);overflow:hidden;position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease,filter .3s}
+.card:hover .ph img{transform:scale(1.03)}
+.card.sel .ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--fg)}
+.card .meta{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:6px 0 10px;border-bottom:1px solid var(--rule)}
+.card .a{font-size:var(--t-title);letter-spacing:-.035em;line-height:1.1}
+.card .t{font-size:var(--t-meta);color:var(--fg);margin-top:3px}
+.card .c{font-size:var(--t-meta);color:var(--soft);margin-top:2px}
+.tick{flex:none;width:30px;height:30px;background:var(--fg);color:#fff;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.tick .ck{display:none}
+.card.sel .tick .pl{display:none}
+.card.sel .tick .ck{display:block}
 
-/* Admin grid */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px;padding:28px 40px 60px}
-.card{text-align:left;border:1px solid var(--line);background:#fff;position:relative;transition:border-color .15s}
-.card:hover{border-color:#bdb8ae}
-.card.sel{border:2px solid var(--ink);margin:-1px}
-.card .ph{aspect-ratio:1/1;background:var(--soft);overflow:hidden}
-.card .ph img{width:100%;height:100%;object-fit:cover}
-.card .meta{padding:12px 14px 14px}
-.card .a{font-size:17px}
-.card .t{color:var(--muted);font-style:italic}
-.card .c{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.04em}
-.tick{position:absolute;top:12px;left:12px;width:26px;height:26px;border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center}
-.card.sel .tick{background:var(--ink);border-color:var(--ink)}
-.tick svg{opacity:0} .card.sel .tick svg{opacity:1}
-
-/* Links table */
-.links{padding:24px 40px 60px}
-.lrow{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
-.lrow .n{font-size:18px}
-.lrow .s{font-family:var(--sans);font-size:12px;color:var(--muted)}
-.pill{display:inline-block;font-family:var(--sans);font-size:11px;letter-spacing:.06em;padding:3px 8px;border:1px solid currentColor;text-transform:uppercase}
-.pill.on{color:var(--ok)} .pill.off{color:var(--muted)} .pill.exp{color:var(--bad)}
-.lactions{display:flex;gap:8px}
-.lactions .btn{height:36px;padding:0 14px;font-size:12px}
-.empty{padding:80px 40px;text-align:center;color:var(--muted)}
+/* Links list — ruled rows */
+.links{padding:var(--pad) var(--pad) calc(var(--pad) * 4)}
+.lrow{display:grid;grid-template-columns:1.6fr 1fr .6fr auto;gap:var(--pad);align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+.lrow:first-child{border-top:1px solid var(--rule)}
+.lrow .n{font-size:var(--t-title);letter-spacing:-.035em}
+.lrow .s{font-size:var(--t-meta);color:var(--muted);margin-top:3px}
+.pill{font-size:var(--t-meta)}
+.pill::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+.pill.on{color:var(--ok)} .pill.off{color:var(--soft)} .pill.exp{color:var(--bad)}
+.lactions{display:flex;gap:6px}
+.empty{padding:calc(var(--pad) * 4) var(--pad);color:var(--muted)}
 
 /* Loading */
-.spin{width:22px;height:22px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:sp 0.8s linear infinite;margin:80px auto}
+.spin{width:20px;height:20px;border:1px solid var(--rule);border-top-color:var(--fg);border-radius:50%;animation:sp .8s linear infinite;margin:80px auto}
 @keyframes sp{to{transform:rotate(360deg)}}
 
 /* Buyer view */
-.v-head{text-align:center;padding:56px 24px 40px;border-bottom:1px solid var(--line)}
-.v-head img{height:96px;margin:0 auto 22px}
-.v-head h1{font-weight:400;font-size:34px;line-height:1.2;margin-bottom:10px}
-.v-head p{color:var(--muted)}
-.v-list{max-width:1100px;margin:0 auto;padding:24px 24px 40px}
-.work{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;padding:56px 0;border-bottom:1px solid var(--line)}
-.work:last-child{border-bottom:0}
-.work .img{background:var(--soft);display:flex;align-items:center;justify-content:center;cursor:zoom-in}
-.work .img img{max-height:72vh;width:auto;object-fit:contain}
-.work .artist{margin-bottom:10px}
-.work h2{font-weight:400;font-style:italic;font-size:30px;line-height:1.2;margin-bottom:6px}
-.work .yr{color:var(--muted);margin-bottom:22px}
-.work dl{display:grid;grid-template-columns:90px 1fr;gap:6px 16px;font-size:16px;margin-bottom:26px}
-.work dt{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:4px}
-.work .price{font-size:20px;margin-bottom:22px}
-.enq{display:flex;gap:10px;flex-wrap:wrap}
-.v-foot{text-align:center;padding:48px 24px 64px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
-.v-foot .btns{display:flex;gap:10px;justify-content:center;margin:18px 0 26px;flex-wrap:wrap}
-.notice{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px}
-.notice img{height:90px;margin-bottom:16px}
-.notice h1{font-weight:400;font-size:28px}
+.v-list{padding:0 var(--pad)}
+.work{display:grid;grid-template-columns:1.5fr 1fr;gap:calc(var(--pad) * 2);align-items:end;padding:calc(var(--pad) * 2) 0;border-bottom:1px solid var(--rule)}
+.work .img{background:var(--ph);display:flex;align-items:center;justify-content:center;cursor:zoom-in;min-height:240px}
+.work .img img{max-height:78vh;width:auto;object-fit:contain}
+.work .info{padding-bottom:4px}
+.work .artist{font-size:var(--t-title);letter-spacing:-.035em;margin-bottom:2px}
+.work h2{font-weight:300;font-size:var(--t-display);line-height:1.04;letter-spacing:-.045em;margin-bottom:calc(var(--pad) * 1.2)}
+.work dl{display:grid;grid-template-columns:70px 1fr;border-top:1px solid var(--rule);margin-bottom:var(--pad)}
+.work dt,.work dd{padding:7px 0;border-bottom:1px solid var(--rule)}
+.work dt{color:var(--muted)}
+.work .price{font-size:var(--t-title);letter-spacing:-.03em;margin-bottom:var(--pad)}
+.enq{display:flex;gap:8px;flex-wrap:wrap}
+.v-foot{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);padding:calc(var(--pad) * 2.5) var(--pad) calc(var(--pad) * 2);align-items:start}
+.v-foot img{height:max(46px, calc(22 * var(--u)))}
+.v-foot .addr{text-align:right;display:grid;gap:10px;justify-items:end}
+.v-foot .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.notice{min-height:100vh;display:grid;grid-template-rows:auto 1fr}
+.notice .body{padding:calc(var(--pad) * 3) var(--pad);display:grid;gap:14px;align-content:start}
 
 /* Lightbox */
-.lb{position:fixed;inset:0;background:rgba(255,255,255,.97);display:flex;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:24px}
+.lb{position:fixed;inset:0;background:rgba(255,255,255,.98);display:flex;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:var(--pad)}
 .lb img{max-width:100%;max-height:100%;object-fit:contain}
 
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-family:var(--sans);font-size:13px;padding:12px 20px;z-index:60}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--fg);color:#fff;font-size:12px;padding:10px 16px;z-index:60}
 
 @media (max-width:760px){
-  .bar{padding:14px 16px}
-  .brand img{height:36px}
-  .brand .sub{display:none}
-  .brand .name{font-size:18px}
-  .tabs,.wrap,.links{padding-left:16px;padding-right:16px}
-  .tools{grid-template-columns:1fr;padding:16px 16px 0}
+  .intro,.login-body,.v-foot{grid-template-columns:1fr}
+  .login-body form{justify-self:start}
+  .v-foot .addr{text-align:left;justify-items:start}
+  .v-foot .btns{justify-content:flex-start}
+  .tools{grid-template-columns:1fr}
   .count{justify-self:start;justify-content:flex-start}
-  .create{grid-template-columns:1fr 1fr;padding:12px 16px 16px}
-  .create .btn{grid-column:1/-1}
-  .result{margin:16px 16px 0}
-  .grid{grid-template-columns:repeat(2,1fr);gap:12px;padding:16px 16px 48px}
-  .card .meta{padding:10px}
-  .card .a{font-size:15px}
+  .create{grid-template-columns:1fr 1fr}
+  .create .field:first-child{grid-column:1/-1}
+  .grid{grid-template-columns:repeat(2,1fr);gap:20px 12px}
+  .tick{width:26px;height:26px}
   .lrow{grid-template-columns:1fr;gap:6px}
-  .work{grid-template-columns:1fr;gap:24px;padding:36px 0}
-  .work h2{font-size:26px}
-  .v-head h1{font-size:28px}
+  .work{grid-template-columns:1fr;gap:16px}
 }
 </style>
 </head>
@@ -205,17 +213,16 @@ function route(){
 }
 
 function renderSetup(){
-  app.innerHTML = '<div class="notice">'+logo()+'<h1>Almost ready</h1><p class="muted">Open <b>index.html</b> and paste your Apps Script web app URL into <b>API_URL</b>.</p></div>';
+  app.innerHTML = '<div class="notice">'+publicBar()+'<div class="body"><h1 class="huge">Almost ready</h1><p class="muted">Open <b>index.html</b> and paste your Apps Script web app URL into <b>API_URL</b>.</p></div></div>';
 }
 
 /* ---------- Login ---------- */
 function renderLogin(msg){
   app.innerHTML =
-    '<div class="login"><div class="login-card">' + logo() +
-    '<h1>'+esc(CONFIG.GALLERY)+'</h1><div class="caps muted">Private Views · Admin</div>' +
+    '<div class="login">' + publicBar() + '<div class="login-body"><div><h1 class="huge">Private<br>Views</h1><p class="muted" style="margin-top:14px">Gallery archive · Admin</p></div>' +
     '<form id="lf"><input class="field" id="em" type="email" placeholder="Email" autocomplete="username" required><input class="field" id="pw" type="password" placeholder="Password" autocomplete="current-password" required>' +
-    '<div class="err" id="lerr">'+esc(msg||'')+'</div><button class="btn" id="lbtn">Sign in</button></form></div>' +
-    '<div class="login-foot">'+esc(CONFIG.GALLERY)+' · Est. 1936 · New Delhi</div></div>';
+    '<div class="err" id="lerr">'+esc(msg||'')+'</div><button class="btn" id="lbtn">+ Sign in</button></form></div>' +
+    '<div class="login-foot">'+esc(CONFIG.ADDRESS)+'</div></div>';
   document.getElementById('em').focus();
   document.getElementById('lf').onsubmit = function(e){
     e.preventDefault();
@@ -246,9 +253,11 @@ function loadAdmin(){
 }
 
 function adminShell(){
-  return '<header class="bar"><div class="brand">'+logo()+'<span class="name">'+esc(CONFIG.GALLERY)+'</span><span class="sub">Private Views</span></div>' +
-    '<div style="display:flex;gap:20px;align-items:center"><a class="link" href="'+esc(CONFIG.WEBSITE)+'" target="_blank" rel="noopener">Visit website ↗</a><button class="link" id="so">Sign out</button></div></header>' +
-    '<nav class="tabs"><button class="tab '+(state.tab==='artworks'?'on':'')+'" data-tab="artworks">Artworks</button><button class="tab '+(state.tab==='links'?'on':'')+'" data-tab="links">Private Links</button></nav>';
+  var art = state.tab !== 'links';
+  return '<header class="bar"><a class="brand" href="/">'+logo()+'</a>' +
+    '<nav class="nav"><button class="tab '+(art?'on':'')+'" data-tab="artworks">Artworks</button><button class="tab '+(art?'':'on')+'" data-tab="links">Private Links</button>' +
+    '<a href="'+esc(CONFIG.WEBSITE)+'" target="_blank" rel="noopener">Website</a><button id="so">Sign out</button></nav></header>' +
+    '<section class="intro"><h1 class="huge">'+(art?'Artworks':'Private<br>Links')+'</h1><div class="side"><p class="display">'+(art?'Select works and send a private view':'Every link sent, newest first')+'</p></div></section><hr class="rule">';
 }
 function bindShell(){
   document.getElementById('so').onclick = signOut;
@@ -277,14 +286,15 @@ function artworksHtml(){
   var h = '<div class="tools"><input class="field" id="q" placeholder="Search by code, artist, title, medium…" value="'+esc(state.q)+'">' +
     '<div class="count"><span>'+state.artworks.length+' works</span><span><b id="nsel">'+n+'</b> selected</span><button id="clr">Clear</button><button id="all">Select all</button><button id="rf">Refresh from sheet</button></div></div>' +
     '<div class="create"><input class="field" id="lname" placeholder="Who is this for? e.g. Mr. Kapoor — Modernist selection"><input class="field" id="lexp" type="date" value="'+inTwoWeeks()+'" title="Link expires after this date">' +
-    '<button class="btn" id="mk" '+(n?'':'disabled')+'>Create private link</button></div>';
-  if (state.lastLink) h += '<div class="result"><span class="caps" style="color:var(--ok)">Link ready</span><input id="out" readonly value="'+esc(state.lastLink)+'"><button class="btn" id="cp">Copy</button>' + '<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('A private selection from '+CONFIG.GALLERY+': '+state.lastLink)+'">Share on WhatsApp</a><a class="btn ghost" target="_blank" rel="noopener" href="'+esc(state.lastLink)+'">Open</a></div>';
+    '<button class="btn" id="mk" '+(n?'':'disabled')+'>+ Create private link</button></div>';
+  if (state.lastLink) h += '<div class="result"><span class="caps" style="color:var(--ok)">● Link ready</span><input id="out" readonly value="'+esc(state.lastLink)+'"><button class="btn" id="cp">Copy</button>' + '<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('A private selection from '+CONFIG.GALLERY+': '+state.lastLink)+'">Share on WhatsApp</a><a class="btn ghost" target="_blank" rel="noopener" href="'+esc(state.lastLink)+'">Open</a></div>';
   if (!list.length) return h + '<div class="empty">'+(state.artworks.length?'No works match your search.':'No artworks found in the “Artworks” tab.')+'</div>';
   h += '<div class="grid">' + list.map(function(a){
     var on = state.selected[a.code];
-    return '<button class="card'+(on?' sel':'')+'" data-code="'+esc(a.code)+'"><span class="tick"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7.5l3 3 7-7" stroke="#fff" stroke-width="2" fill="none"/></svg></span>' +
+    return '<button class="card'+(on?' sel':'')+'" data-code="'+esc(a.code)+'" aria-pressed="'+(on?'true':'false')+'">' +
       '<div class="ph">'+(a.image?'<img loading="lazy" src="'+esc(a.image)+'" alt="">':'')+'</div>' +
-      '<div class="meta"><div class="a">'+esc(a.artist)+'</div><div class="t">'+esc(a.title||'Untitled')+'</div><div class="c">'+esc(a.code)+'</div></div></button>';
+      '<div class="meta"><div><div class="a">'+esc(a.artist)+'</div><div class="t">'+esc(a.title||'Untitled')+(a.year?', '+esc(a.year):'')+'</div><div class="c">'+esc(a.code)+'</div></div>' +
+      '<span class="tick"><svg class="pl" width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#fff" stroke-width="1.2"/></svg><svg class="ck" width="14" height="14" viewBox="0 0 14 14"><path d="M2 7.5l3 3 7-7" stroke="#fff" stroke-width="1.4" fill="none"/></svg></span></div></button>';
   }).join('') + '</div>';
   return h;
 }
@@ -324,15 +334,15 @@ function createLink(){
     renderAdmin();
     copy(state.lastLink, 'Link created and copied');
   }).catch(function(err){
-    btn.disabled = false; btn.textContent = 'Create private link';
+    btn.disabled = false; btn.textContent = '+ Create private link';
     alertBox(err.message);
   });
 }
 
 function alertBox(msg){
   var old = document.getElementById('aerr'); if (old) old.remove();
-  var d = document.createElement('div'); d.id='aerr'; d.className='result'; d.style.borderColor='var(--bad)'; d.style.background='#fbf1ef';
-  d.innerHTML = '<span class="caps" style="color:var(--bad)">Not created</span><span class="sans" style="font-size:13px">'+esc(msg)+'</span>';
+  var d = document.createElement('div'); d.id='aerr'; d.className='result bad';
+  d.innerHTML = '<span class="caps" style="color:var(--bad)">Not created</span><span>'+esc(msg)+'</span>';
   document.querySelector('.create').after(d);
 }
 
@@ -372,18 +382,18 @@ function renderView(token){
   fetchJson(CONFIG.API_URL + '?token=' + encodeURIComponent(token)).then(function(r){
     if (!r.ok) return viewNotice(r.error === 'expired' ? 'This private view has expired' : 'This private view is not available', 'Please contact the gallery for an updated selection.');
     document.title = (r.name ? r.name + ' — ' : '') + CONFIG.GALLERY;
-    var h = '<header class="v-head">'+logo()+'<div class="caps muted" style="margin-bottom:14px">Private View</div><h1>'+esc(r.name||'A private selection')+'</h1>' +
-      '<p>'+r.artworks.length+' work'+(r.artworks.length===1?'':'s')+' selected for you'+(r.expiry?' · Available until '+esc(niceDate(r.expiry)):'')+'</p></header><main class="v-list">';
+    var h = publicBar() + '<section class="intro"><h1 class="huge">Private<br>View</h1><div class="side"><p class="display">'+esc(r.name||'A private selection')+'</p>' +
+      '<p class="muted">'+r.artworks.length+' work'+(r.artworks.length===1?'':'s')+' selected for you'+(r.expiry?' · Available until '+esc(niceDate(r.expiry)):'')+'</p></div></section><hr class="rule"><main class="v-list">';
     h += r.artworks.map(function(a){
       var rows = [['Medium',a.medium],['Size',a.size?a.size+' in':''],['Year',a.year],['Ref.',a.code]].filter(function(x){return x[1];});
       return '<article class="work"><div class="img" data-full="'+esc(a.image)+'">'+(a.image?'<img loading="lazy" src="'+esc(a.image)+'" alt="'+esc(a.artist+', '+(a.title||'Untitled'))+'">':'')+'</div>' +
-        '<div><div class="caps artist">'+esc(a.artist)+'</div><h2>'+esc(a.title||'Untitled')+'</h2>' +
+        '<div class="info"><div class="artist">'+esc(a.artist)+'</div><h2>'+esc(a.title||'Untitled')+'</h2>' +
         '<dl>'+rows.map(function(x){return '<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>';}).join('')+'</dl>' +
         '<div class="price">'+(a.price?esc(a.price):'<span class="muted">Price on request</span>')+'</div>' +
         '<div class="enq">'+enquiryButtons(a)+'</div></div></article>';
     }).join('');
-    h += '</main><footer class="v-foot"><div style="font-size:20px;color:var(--ink)">'+esc(CONFIG.GALLERY)+'</div><div>'+esc(CONFIG.ADDRESS)+'</div>' +
-      '<div class="btns">'+enquiryButtons(null)+'</div><div class="caps">Est. 1936 · New Delhi</div></footer>';
+    h += '</main><footer class="v-foot"><div>'+logo()+'</div><div class="addr"><div>'+esc(CONFIG.ADDRESS)+'</div>' +
+      '<div class="btns">'+enquiryButtons(null)+'</div><a class="link" href="'+esc(CONFIG.WEBSITE)+'" target="_blank" rel="noopener">dhoomimalartcentre.com</a></div></footer>';
     app.innerHTML = h;
     [].forEach.call(document.querySelectorAll('.work .img'), function(el){ el.onclick = function(){ if (el.dataset.full) lightbox(el.dataset.full.replace(/sz=w\d+/, 'sz=w2400')); }; });
   }).catch(function(err){ viewNotice('Something went wrong', err.message); });
@@ -392,11 +402,12 @@ function enquiryButtons(a){
   var msg = a ? 'Hello, I would like to know more about ' + a.artist + ', "' + (a.title || 'Untitled') + '" (' + a.code + ').' : 'Hello, I have a question about my private view from ' + CONFIG.GALLERY + '.';
   var subj = a ? 'Enquiry: ' + a.artist + ' — ' + (a.title || 'Untitled') + ' (' + a.code + ')' : 'Private view enquiry';
   var b = '';
-  if (CONFIG.WHATSAPP) b += '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+esc(CONFIG.WHATSAPP)+'?text='+encodeURIComponent(msg)+'">Enquire on WhatsApp</a>';
-  if (CONFIG.EMAIL) b += '<a class="btn '+(CONFIG.WHATSAPP?'ghost':'')+'" href="mailto:'+esc(CONFIG.EMAIL)+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(msg)+'">Enquire by email</a>';
+  if (CONFIG.WHATSAPP) b += '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+esc(CONFIG.WHATSAPP)+'?text='+encodeURIComponent(msg)+'">+ Enquire on WhatsApp</a>';
+  if (CONFIG.EMAIL) b += '<a class="btn '+(CONFIG.WHATSAPP?'ghost':'')+'" href="mailto:'+esc(CONFIG.EMAIL)+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(msg)+'">+ Enquire by email</a>';
   return b;
 }
-function viewNotice(title, text){ app.innerHTML = '<div class="notice">'+logo()+'<h1>'+esc(title)+'</h1><p class="muted">'+esc(text)+'</p><p class="muted" style="margin-top:12px">'+esc(CONFIG.EMAIL)+'</p></div>'; }
+function viewNotice(title, text){ app.innerHTML = '<div class="notice">'+publicBar()+'<div class="body"><h1 class="display" style="max-width:14em">'+esc(title)+'</h1><p class="muted">'+esc(text)+'</p><p><a class="btn" href="mailto:'+esc(CONFIG.EMAIL)+'">+ '+esc(CONFIG.EMAIL)+'</a></p></div></div>'; }
+function publicBar(){ return '<header class="bar"><a class="brand" href="'+esc(CONFIG.WEBSITE)+'" target="_blank" rel="noopener" title="'+esc(CONFIG.GALLERY)+'">'+logo()+'</a></header>'; }
 function lightbox(src){ var d=document.createElement('div'); d.className='lb'; d.innerHTML='<img src="'+esc(src)+'" alt="">'; d.onclick=function(){d.remove()}; document.body.appendChild(d); }
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { var l=document.querySelector('.lb'); if (l) l.remove(); } });
 
