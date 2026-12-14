@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Dhoomimal Art Centre — Private Views</title>
-<link rel="icon" href="/logo.png">
+<link rel="icon" href="/Dhoomimal%20Art%20Centre.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -179,7 +179,7 @@ function viewUrl(token){ return location.origin + '/v/' + token; }
 
 /* ---------- API ---------- */
 function api(action, data){
-  var body = Object.assign({ action: action, password: sessionStorageGet('dac_pw') }, data || {});
+  var body = Object.assign({ action: action, email: sessionStorageGet('dac_em'), password: sessionStorageGet('dac_pw') }, data || {});
   // text/plain body avoids a CORS preflight, which Apps Script can't answer
   return fetchJson(CONFIG.API_URL, { method: 'POST', body: JSON.stringify(body) });
 }
@@ -213,21 +213,22 @@ function renderLogin(msg){
   app.innerHTML =
     '<div class="login"><div class="login-card">' + logo() +
     '<h1>'+esc(CONFIG.GALLERY)+'</h1><div class="caps muted">Private Views · Admin</div>' +
-    '<form id="lf"><input class="field" id="pw" type="password" placeholder="Password" autocomplete="current-password" required>' +
+    '<form id="lf"><input class="field" id="em" type="email" placeholder="Email" autocomplete="username" required><input class="field" id="pw" type="password" placeholder="Password" autocomplete="current-password" required>' +
     '<div class="err" id="lerr">'+esc(msg||'')+'</div><button class="btn" id="lbtn">Sign in</button></form></div>' +
     '<div class="login-foot">'+esc(CONFIG.GALLERY)+' · Est. 1936 · New Delhi</div></div>';
-  document.getElementById('pw').focus();
+  document.getElementById('em').focus();
   document.getElementById('lf').onsubmit = function(e){
     e.preventDefault();
     var b = document.getElementById('lbtn'); b.disabled = true; b.textContent = 'Signing in…';
+    sessionStorageSet('dac_em', document.getElementById('em').value.trim());
     sessionStorageSet('dac_pw', document.getElementById('pw').value);
     api('login').then(function(r){
       if (r.ok) return loadAdmin();
-      sessionStorageSet('dac_pw',''); renderLogin(r.error || 'Wrong password');
+      sessionStorageSet('dac_pw',''); renderLogin(r.error || 'Wrong email or password');
     }).catch(function(err){ sessionStorageSet('dac_pw',''); renderLogin(err.message); });
   };
 }
-function signOut(){ sessionStorageSet('dac_pw',''); state.selected = {}; renderLogin(); }
+function signOut(){ sessionStorageSet('dac_pw',''); sessionStorageSet('dac_em',''); state.selected = {}; renderLogin(); }
 
 /* ---------- Admin ---------- */
 function loadAdmin(){
