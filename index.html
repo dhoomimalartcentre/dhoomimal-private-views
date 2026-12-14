@@ -157,7 +157,7 @@ img{display:block;max-width:100%}
    ============================================================ */
 var CONFIG = {
   // Paste your Apps Script "Web app" URL here (ends with /exec)
-  API_URL: "PASTE_YOUR_APPS_SCRIPT_URL_HERE",
+  API_URL: "https://script.google.com/macros/s/AKfycbzpcpuVUu9H8imYydkwN-3ZXZ8ytYmS26j3HPV-zq8Gerz0pYAJywA-6ePFRZR1TSKcaw/exec",
   // Gallery WhatsApp number with country code, digits only (e.g. 919810000000). Leave "" to hide the WhatsApp button.
   WHATSAPP: "",
   EMAIL: "info@dhoomimalartcentre.com",
@@ -171,7 +171,7 @@ var app = document.getElementById('app');
 var state = { artworks: [], links: [], selected: {}, q: '', tab: 'artworks', lastLink: '' };
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-function logo(cls){ return '<img src="/logo.png" alt="'+esc(CONFIG.GALLERY)+'" class="'+(cls||'')+'" onerror="this.remove()">'; }
+function logo(cls){ return '<img src="/Dhoomimal%20Art%20Centre.png" alt="'+esc(CONFIG.GALLERY)+'" class="'+(cls||'')+'" onerror="this.remove()">'; }
 function toast(msg){ var t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(function(){t.remove()},2200); }
 function niceDate(d){ if(!/^\d{4}-\d{2}-\d{2}$/.test(d||'')) return d||''; var p=d.split('-'); var m=['January','February','March','April','May','June','July','August','September','October','November','December']; return (+p[2])+' '+m[+p[1]-1]+' '+p[0]; }
 function apiReady(){ return /^https:\/\/script\.google\.com\/.+\/exec$/.test(CONFIG.API_URL); }
